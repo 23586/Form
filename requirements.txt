@@ -1,0 +1,6 @@
+flask
+flask-cors
+google-cloud-bigquery
+google-auth
+pandas
+pyarrow
