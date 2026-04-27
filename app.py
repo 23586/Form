@@ -1,6 +1,6 @@
 import os
 import pandas as pd
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
 from google.cloud import bigquery
 from google.oauth2 import service_account
@@ -9,7 +9,6 @@ import json
 app = Flask(__name__)
 CORS(app)
 
-# Load credentials from environment variable
 creds_json = os.environ.get("GOOGLE_CREDENTIALS")
 credentials_info = json.loads(creds_json)
 credentials = service_account.Credentials.from_service_account_info(
@@ -23,6 +22,10 @@ TABLE_ID   = "landing_page_data"
 table_ref  = f"{PROJECT_ID}.{DATASET_ID}.{TABLE_ID}"
 
 client = bigquery.Client(credentials=credentials, project=PROJECT_ID)
+
+@app.route('/')
+def index():
+    return send_from_directory('.', 'index.html')
 
 @app.route('/submit', methods=['POST'])
 def submit():
